@@ -143,6 +143,7 @@
     display: flex;
     flex-direction: column;
     overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .shell {
@@ -423,6 +424,8 @@
     border-bottom: 1px solid var(--oc-line);
     background: var(--oc-bg);
     backdrop-filter: saturate(140%) blur(10px);
+    /* 全面屏刘海/灵动岛下沿留白，普通浏览器为 0 */
+    padding-top: env(safe-area-inset-top);
   }
 
   @supports (background: color-mix(in srgb, red 50%, transparent)) {
@@ -793,6 +796,10 @@
   }
 
   .stage__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-family: var(--oc-font-mono);
     font-size: 11px;
     color: var(--oc-fg-3);
@@ -1644,7 +1651,7 @@
   .footer {
     flex: none;
     border-top: 1px solid var(--oc-line);
-    padding-block: 40px 48px;
+    padding-block: 40px calc(48px + env(safe-area-inset-bottom));
     margin-top: clamp(40px, 6vw, 80px);
   }
 
@@ -2030,5 +2037,149 @@
     color: var(--oc-accent-text);
   }
 
+  /* ---------------------------------------------------------------------- */
+  /* 17. 小屏（手机）                                                       */
+  /* ---------------------------------------------------------------------- */
+
+  @media (max-width: 560px) {
+    /* 分节与页头：收紧纵向留白，标题随屏宽平滑缩放 */
+    .band {
+      padding-block: clamp(44px, 11vw, 60px);
+    }
+
+    .band__head {
+      margin-bottom: 24px;
+    }
+
+    .band__title {
+      margin-top: 14px;
+      font-size: clamp(1.4rem, 6.4vw, 1.58rem);
+    }
+
+    .hero {
+      padding-block: clamp(34px, 9vw, 54px) clamp(30px, 8vw, 46px);
+    }
+
+    .hero__title {
+      margin-top: 14px;
+      font-size: clamp(1.95rem, 9vw, 2.3rem);
+    }
+
+    .hero__sub {
+      margin-top: 16px;
+    }
+
+    .hero__ctas {
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .hero__stats {
+      margin-top: 22px;
+      padding-top: 18px;
+    }
+
+    .phero {
+      padding-block: clamp(32px, 8.5vw, 50px) clamp(24px, 6.5vw, 38px);
+    }
+
+    .phero__title {
+      margin-top: 12px;
+      font-size: clamp(1.7rem, 7.8vw, 2rem);
+    }
+
+    .phero__sub {
+      margin-top: 14px;
+    }
+
+    /* 顶栏：更矮、更大的点按目标，导航更易点 */
+    .topbar__inner {
+      height: 56px;
+      gap: 8px;
+    }
+
+    .brand {
+      gap: 8px;
+    }
+
+    .brand__mark {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nav__link {
+      padding: 9px 10px;
+      font-size: 0.87rem;
+    }
+
+    .topbar__actions {
+      gap: 6px;
+      padding-left: 8px;
+    }
+
+    .iconbtn {
+      width: 38px;
+      height: 38px;
+    }
+
+    .cell {
+      padding: 18px 16px 20px;
+    }
+
+    /* 演示台：两栏堆叠后压缩高度，减少滚动 */
+    .stage__pane {
+      padding: 12px;
+      max-height: 360px;
+    }
+
+    .pane__cap,
+    .stage__label {
+      font-size: 10px;
+    }
+
+    .pg__tab {
+      padding: 8px 13px;
+    }
+
+    .pg__scroll {
+      max-height: 440px;
+    }
+
+    /* 表格：更紧凑，横向滚动承接超宽内容 */
+    .dtable {
+      min-width: 520px;
+      font-size: 0.82rem;
+    }
+
+    .dtable caption {
+      padding: 12px 14px;
+    }
+
+    .dtable th,
+    .dtable td {
+      padding: 9px 12px;
+    }
+
+    .code__body {
+      padding: 12px 13px;
+      font-size: 12px;
+    }
+
+    .code__copy {
+      padding: 5px 9px;
+    }
+
+    .note {
+      padding: 12px 13px;
+    }
+
+    .pkg {
+      padding: 16px 0;
+    }
+
+    .footer {
+      padding-block: 32px calc(40px + env(safe-area-inset-bottom));
+    }
+  }
 
 }
