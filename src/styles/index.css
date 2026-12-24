@@ -2222,14 +2222,52 @@
       padding: 16px 0;
     }
 
+    /* 页脚：品牌独占一行，其余链接列两列并排，避免长条堆叠与过多滚动 */
     .footer {
-      padding-block: 32px calc(40px + env(safe-area-inset-bottom));
+      padding-block: 30px calc(38px + env(safe-area-inset-bottom));
+    }
+
+    .footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 18px;
+    }
+
+    .footer__grid > :first-child {
+      grid-column: 1 / -1;
+    }
+
+    .footer__desc {
+      margin-top: 12px;
+      max-width: none;
+    }
+
+    .footer__h {
+      font-size: 10px;
+    }
+
+    .footer__list {
+      margin-top: 10px;
+      gap: 9px;
+    }
+
+    .footer__list a {
+      padding-block: 2px;
     }
 
     .footer__note {
       flex-direction: column;
       align-items: flex-start;
       gap: 10px;
+      margin-top: 26px;
+      padding-top: 16px;
+    }
+
+    .footer__meta {
+      gap: 6px 16px;
+    }
+
+    .footer__disclaimer {
+      font-size: 10.5px;
     }
   }
 
