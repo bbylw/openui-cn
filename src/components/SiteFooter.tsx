@@ -22,7 +22,7 @@ export function SiteFooter() {
                 OpenUI<span> 中文站</span>
               </span>
             </div>
-            <p className="footer__list" style={{ maxWidth: "34ch" }}>
+            <p className="footer__desc">
               非官方中文站点，内容译自 OpenUI 官方仓库 README、文档与基准测试。
               所有示例界面由 OpenUI 官方的 <span className="mono">openuiLibrary</span> 在浏览器里实时渲染。
             </p>
@@ -49,17 +49,17 @@ export function SiteFooter() {
         </div>
 
         <div className="footer__note">
-          <span>OpenUI · 生成式 UI 的开放标准</span>
-          <span>MIT License</span>
-          <span>
-            重要提示：OpenUI 没有官方的加密货币、代币或硬币。任何使用 OpenUI 名称的资产均与本项目无关。
-          </span>
-          <span style={{ marginLeft: "auto" }}>
-            <a className="link" href={SITE.repo} target="_blank" rel="noreferrer">
-              官方仓库
-            </a>
-          </span>
+          <div className="footer__meta">
+            <span>OpenUI · 生成式 UI 的开放标准</span>
+            <span>MIT License</span>
+          </div>
+          <a className="footer__repo" href={SITE.repo} target="_blank" rel="noreferrer">
+            官方仓库 ↗
+          </a>
         </div>
+        <p className="footer__disclaimer">
+          重要提示：OpenUI 没有官方的加密货币、代币或硬币。任何使用 OpenUI 名称的资产均与本项目无关。
+        </p>
       </div>
     </footer>
   );
