@@ -15,25 +15,26 @@ const GROUPS = ["React", "跨框架", "服务端", "工具"] as const;
 const COMPONENT_CATEGORIES = [
   {
     name: "Layout",
-    items: "Card · CardHeader · SectionBlock · Tabs · Accordion · Carousel · Separator · Steps",
+    items:
+      "Card · CardHeader · SectionBlock · InlineHeader · Tabs · Accordion · Carousel · Separator · Steps · CompositeCardBlock · OverviewCardBlock · VisualCardBlock · ContextCardBlock · SnippetCardBlock",
   },
   {
     name: "Data Display",
     items:
-      "Table · Charts（bar / line / area / pie / radar / scatter）· ListBlock · ListItem · Tag · TagBlock · CodeBlock · Image · ImageBlock · ImageGallery",
+      "Table · EditableTable · Charts（bar / line / area / pie / radar / scatter）· ListBlock · ListItem · EntityList · Tag · TagBlock · IconTag · Chips · Citation · Sources · CodeBlock · Image · ImageBlock · ImageGallery · ImageText · ImageTextLarge · MetricIndicator · TextBlock · TextContentWrapper",
   },
   {
     name: "Forms",
     items:
-      "Input · TextArea · Select · CheckBoxGroup · CheckBoxItem · RadioGroup · RadioItem · SwitchGroup · SwitchItem · Slider · DatePicker · FormControl · Label",
+      "Input · TextArea · Select · CheckBoxGroup · CheckBoxItem · RadioGroup · RadioItem · SwitchGroup · SwitchItem · Slider · DatePicker · Calendar · FormControl · Label · OptionCards",
   },
   {
     name: "Actions",
-    items: "Button · Buttons · IconButton · FollowUpBlock · FollowUpItem",
+    items: "Button · Buttons · IconButton · FollowUpBlock · FollowUpItem · TooltipWrapper",
   },
-  { name: "Feedback", items: "Callout · TextCallout" },
-  { name: "Content", items: "TextContent · MarkDownRenderer" },
-  { name: "Chat", items: "AgentInterface · ToolCall · ToolResult" },
+  { name: "Feedback", items: "Callout · TextCallout · Skeleton · DotMatrixLoader" },
+  { name: "Content", items: "TextContent · MarkDownRenderer · InlineMarkdownRenderer · IconText" },
+  { name: "Chat", items: "AgentInterface · OpenUIChat · ModelSwitcher · ToolCall · ToolResult" },
 ];
 
 const STYLE_CODE = `/* 分层变体：OpenUI 全部样式被包进 @layer openui，
@@ -51,8 +52,8 @@ export default function PackagesPage() {
         sub="OpenUI 的官方包覆盖三种典型的接入深度：只要 React 渲染、要自己的聊天 UI，或者完全框架无关的服务端提示生成。"
         meta={
           <>
-            <span className="pill pill--accent">11 个包</span>
-            <span className="pill">React 19 / Vue 3 / Svelte 5</span>
+            <span className="pill pill--accent">20 个包</span>
+            <span className="pill">React 19 / Vue 3 / Svelte 5 / Angular</span>
             <span className="pill">MIT</span>
           </>
         }
@@ -84,7 +85,7 @@ export default function PackagesPage() {
                         <div>
                           <a
                             className="pkg__name link"
-                            href={pkgRepoUrl(pkg.sub)}
+                            href={pkg.repo ?? pkgRepoUrl(pkg.sub)}
                             target="_blank"
                             rel="noreferrer"
                           >
@@ -92,12 +93,18 @@ export default function PackagesPage() {
                           </a>
                           <div className="pkg__use">适用场景：{pkg.use}</div>
                           <div className="pkg__meta">
-                            <a href={pkgRepoUrl(pkg.sub)} target="_blank" rel="noreferrer">
-                              monorepo 目录
+                            <a
+                              href={pkg.repo ?? pkgRepoUrl(pkg.sub)}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {pkg.repo ? "源码仓库" : "monorepo 目录"}
                             </a>
-                            <a href={pkgNpmUrl(pkg.name)} target="_blank" rel="noreferrer">
-                              npm
-                            </a>
+                            {pkg.npm ? (
+                              <a href={pkgNpmUrl(pkg.npm)} target="_blank" rel="noreferrer">
+                                npm
+                              </a>
+                            ) : null}
                           </div>
                         </div>
                         <div className="pkg__desc">{pkg.desc}</div>
@@ -118,7 +125,7 @@ export default function PackagesPage() {
             <SectionHead
               index="/ 01"
               title="常用起点"
-              sub="四种最常见的接入方式。本站自己用的是第一组：react-lang 负责渲染，react-ui 提供预置组件库。"
+              sub="最常见的接入方式。本站自己用的是第一组：react-lang 负责渲染，react-ui 提供预置组件库。"
             />
           </Reveal>
           <Reveal delay={40}>
@@ -166,7 +173,7 @@ const schema = openuiLibrary.toJSONSchema();`}
                 <div className="note">
                   <span>
                     扩展内置库时不要从零开始：把{' '}
-                    <span className="mono">Object.values(chatLibrary.components)</span> 和你的组件一起传给{' '}
+                    <span className="mono">Object.values(openuiChatLibrary.components)</span> 和你的组件一起传给{' '}
                     <span className="mono">createLibrary</span>，原有的内联组件就仍然可用。
                   </span>
                 </div>

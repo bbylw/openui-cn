@@ -302,7 +302,7 @@ function AssistantMessage({ content, isStreaming }) {
             <SectionHead
               index="/ 04"
               title="包与生态"
-              sub="从框架无关的解析核心，到 React / Vue / Svelte 运行时，再到 CLI 与聊天界面——按你的场景取用。"
+              sub="从框架无关的解析核心，到 React / Vue / Svelte / Angular / SwiftUI / Compose 运行时，再到聊天平台与服务端工具——按你的场景取用。"
             />
           </Reveal>
 
@@ -311,7 +311,7 @@ function AssistantMessage({ content, isStreaming }) {
               <Link className="jump__item" to="/packages">
                 <span className="jump__k">跨框架</span>
                 <span className="jump__t">解析与提示核心</span>
-                <span className="jump__d">lang-core 无 React / Vue / Svelte 依赖</span>
+                <span className="jump__d">lang-core 无 React / Angular / Vue / Svelte 依赖</span>
               </Link>
               <Link className="jump__item" to="/packages">
                 <span className="jump__k">React</span>
@@ -326,7 +326,7 @@ function AssistantMessage({ content, isStreaming }) {
               <Link className="jump__item" to="/packages">
                 <span className="jump__k">工具</span>
                 <span className="jump__t">脚手架与提示生成</span>
-                <span className="jump__d">CLI · browser-bundle · 文档站</span>
+                <span className="jump__d">CLI · 脚手架 · 提示与 Schema 生成</span>
               </Link>
             </div>
           </Reveal>

@@ -17,7 +17,7 @@ const CLI_TEMPLATE = `npx @openuidev/cli@latest create \\
   --template openui-cloud`;
 
 const COMPONENT_CODE = `import { createLibrary, defineComponent, useTriggerAction } from "@openuidev/react-lang";
-import { chatLibrary } from "@openuidev/thesys";
+import { openuiChatLibrary } from "@openuidev/react-ui";
 import { z } from "zod/v4";
 
 const RecipeRemix = defineComponent({
@@ -54,9 +54,9 @@ const RecipeRemix = defineComponent({
 });
 
 export const recipeLibrary = createLibrary({
-  root: chatLibrary.root ?? "Card",
-  componentGroups: chatLibrary.componentGroups,
-  components: [...Object.values(chatLibrary.components), RecipeRemix],
+  root: openuiChatLibrary.root ?? "Card",
+  componentGroups: openuiChatLibrary.componentGroups,
+  components: [...Object.values(openuiChatLibrary.components), RecipeRemix],
 });`;
 
 const GENERATE_CODE = `# 从库定义生成可序列化的组件规范

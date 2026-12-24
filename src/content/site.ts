@@ -16,6 +16,8 @@ export const SITE = {
   skillsHome: "https://agentskills.io",
   quickstartDoc: "https://www.openui.com/docs/agent/getting-started/quickstart",
   comparisonDoc: "https://www.openui.com/docs/openui-lang/comparison",
+  cookbooks: "https://www.openui.com/cookbooks",
+  surfaces: "https://www.openui.com/docs/surfaces",
   actions: "https://github.com/thesysdev/openui/actions/workflows/build-js.yml",
   trendshift: "https://trendshift.io/repositories/22357",
 };
@@ -54,12 +56,16 @@ export const ENTRY_LINKS = [
   },
 ];
 
-/** 官方文档站覆盖的主题（来自 docs/ 的内容目录） */
+/** 官方文档站覆盖的主题（来自 docs/content/docs 的内容目录） */
 export const DOCS_TOPICS = [
+  { name: "getting-started", desc: "安装、首个应用与核心概念" },
   { name: "openui-lang", desc: "语言规范、语法、内建函数、渲染器与可靠性" },
-  { name: "agent", desc: "代理接入与核心概念" },
-  { name: "build-agents", desc: "构建你自己的代理应用" },
+  { name: "build-agents", desc: "用你自己的界面构建代理与副驾驶" },
+  { name: "surfaces", desc: "React / Vue / Svelte / Angular / SwiftUI / Jetpack Compose / 聊天平台" },
+  { name: "gateway", desc: "OpenUI Gateway：模型、鉴权、可靠性与成本" },
   { name: "api-reference", desc: "各官方包的 API 参考" },
+  { name: "cookbooks", desc: "带可运行代码的端到端教程" },
+  { name: "reliability", desc: "校验、自动修复与可观测性" },
   { name: "mcp", desc: "Model Context Protocol 集成" },
 ];
 
@@ -89,6 +95,11 @@ export const GETTING_STARTED_LINKS = [
     label: "examples/README.md",
     desc: "查找聚焦的参考实现",
     href: SITE.examples,
+  },
+  {
+    label: "Cookbooks",
+    desc: "带可运行代码的完整教程",
+    href: SITE.cookbooks,
   },
   {
     label: "CONTRIBUTING.md",

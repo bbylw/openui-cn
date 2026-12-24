@@ -1,6 +1,6 @@
 export const HERO_STATS = [
   { value: "−52.8%", unit: "", label: "总体 Token · 对比 Vercel JSON-Render" },
-  { value: "10", unit: "个", label: "官方包 · React / Vue / Svelte / CLI" },
+  { value: "20", unit: "个", label: "官方包 · 覆盖 Web / 移动端 / 服务端 / 聊天平台" },
   { value: "4.9", unit: "s", label: "延迟 · 60 tok/s，对比 14.2s" },
 ];
 
@@ -19,15 +19,15 @@ export const CAPABILITIES = [
   },
   {
     title: "流式渲染器",
-    body: "在 React 中随着 token 到达逐步解析并渲染模型输出，结构先到、数据后填。",
+    body: "在 React、Vue、Svelte、Angular、SwiftUI 或 Jetpack Compose 中随 token 到达逐步解析并渲染，结构先到、数据后填。",
   },
   {
     title: "聊天与应用界面",
     body: "使用同一套基础架构构建助手、副驾驶与更广泛的交互式产品流程。",
   },
   {
-    title: "多框架运行时",
-    body: "React 官方支持；另有 Vue 3 与 Svelte 5 绑定，以及零框架依赖的核心解析层。",
+    title: "聊天平台消息",
+    body: "把同一份输出渲染成 Slack、Microsoft Teams、Discord、Telegram 与 WhatsApp 里的原生、可交互卡片，而不是 Markdown。",
   },
 ];
 
